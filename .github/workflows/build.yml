@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -11,8 +14,111 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Files in repo
-        run: find . -maxdepth 3 -not -path './.git/*' | sort | head -n 60
+      - name: Restore mod files if missing
+        shell: bash
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          if [ -f settings.gradle ]; then
+            echo "Mod files already in repo"
+            exit 0
+          fi
+          base64 -d <<'B64' | tar xz
+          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
+          jRLEiQ1WrI15CYS5+D/cVGH/w+3vJvf+38LxP9zvg2gLLkf7cjSd7awIe4YQ6EwbqxoiAXAbVwNI
+          rAc5ND4dwprWconOtE78AO4GDD6h+t/J/9VibG4JMCf/V77/JdLQ1ODy/znA/xhCRhv5lNm/Wuu7
+          AuATy//mvM9sAcwdGJwz/tfYVMn/jc1u/O/jiv9haG0Fjf9d+f6HeNb7XRb/+87Xw5e8EFoa23Xp
+          z3uXrDrw2Fcv/OH9UwMv/vPRSz9z8e+86fnDdW9vuXl65/FXni+u/Mkbb4y+9rPlR56JRSce0NdE
+          3vjvWF/HlblfvLru/l3vpbd5btzIT3zwD6+u+dV/PvLtX1x38shfFLb+jbpo8crf+uLiq2/Y/cOX
+          LtvvI1H1Zs8JzzvvXth+8dCma69VVzz5bv7CiyIrN2U3bdi+aLhh8a++/sE3luSfeyh+3HNn4rc9
+          hYz/iT9/+bJbbi/9kXLnN++4wHNVx/53LuGuuHzyR1++dcnet1a+wh1f/JvwNQ0XrU3+y57r/2Pq
+          ieRjI5lLM88t33vT++937fvO/x5f+v2Xll9x88lNj/5A0D4lUcFT5/9qC2AuCTDn/X942UcF/7c0
+          uvx/zvD/9Yz/UzddfvDNWPc/fvjhX/c+Fz7x8P7On/aHupbe5t3x+uP3LnplN39Jw5Kr+h54MPLT
+          kx8cX+r/13v+kvvTD1/iV53wfPPlt19f9fcr0vvjzZ79L6d//dC7pc8NNS/n4PUjl3c9+fzOF9/6
+          VMfgzzH+T8MWsoP74USlVBBPy/GfJ/83NFfyf7gl1OLy/4LZ/7ilX27900+U8dqwUDDd/5Rx5ImB
+          aimWC2/OggOj+IKvG5hT0NnZSUuqH+HpRlpnRBy3nYhOfGRxw3IiaOAAvAbwHGgtlR4ZsStK6XLP
+          o/rGOgVLwZkrrBV2XZCPwP+n4/jP1/5vrrz/F4mE3Pe/ntP8L5pHxeYhBPpPXQjUZmomC6BGfy2x
+          sVOBeJVsBR5OQYDM9DaI81yEzMD/Fe9z9Jz197+Gqt7/09jQ7PL/wvG/lhoW8+YbL3GZs428cu5g
+          jG6/ztN/1S7rtaK0CF8NZm/54w13lp8WAYdEX9tJ9/4eha0tdq/wTrq9NWVtb5UORenlCryVCPt1
+          h+gO424n0OT0bbC7t4+wq4rGHmKAXkDEW4oU4m7rViPPCBCK+rCiYtjyBv92pehn4gf27EVZoxT3
+          xAeNvcsUo7HmETgGJsqjkqrIeSNousbMhbuxBQVuQjgipMhbtOGyC9a89b4D/42WdGKvr3XUZYzI
+          XoqI7Wxkb0QMmVLJEnlY+Mf4PkSzBO+Cshp2nv1+WEazaw25yU1ucpOb3OQmN7nJTW5yk5vc5CY3
+          uclNbnKTm9zkJjedj+n/AYKJIKQAeAAA
+          B64
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add mod files"
+          git push origin "HEAD:${BRANCH}"
 
       - name: Setup Java 21
         uses: actions/setup-java@v4
@@ -27,16 +133,7 @@ jobs:
 
       - name: Build
         shell: bash
-        run: |
-          FILE=$(find . -maxdepth 4 -name settings.gradle | awk '{print length, $0}' | sort -n | head -n 1 | cut -d' ' -f2-)
-          if [ -z "$FILE" ]; then
-            echo "ОШИБКА: в репозитории нет settings.gradle. Файлы мода не загружены."
-            exit 1
-          fi
-          DIR=$(dirname "$FILE")
-          echo "Папка проекта: $DIR"
-          cd "$DIR"
-          gradle build --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+        run: gradle build --stacktrace 2>&1 | tee build.log
 
       - name: Error summary
         if: failure()
@@ -47,7 +144,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: screammod-jar
-          path: '**/build/libs/*.jar'
+          path: build/libs/*.jar
           if-no-files-found: error
 
       - name: Upload log
