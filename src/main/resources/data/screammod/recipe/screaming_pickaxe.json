@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "DDD",
+    "DPD",
+    "DDD"
+  ],
+  "key": {
+    "D": { "item": "screammod:compressed_dirt" },
+    "P": { "item": "minecraft:wooden_pickaxe" }
+  },
+  "result": {
+    "id": "screammod:screaming_pickaxe",
+    "count": 1
+  }
+}

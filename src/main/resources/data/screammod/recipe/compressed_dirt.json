@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "DDD",
+    "DDD",
+    "DDD"
+  ],
+  "key": {
+    "D": { "item": "minecraft:dirt" }
+  },
+  "result": {
+    "id": "screammod:compressed_dirt",
+    "count": 1
+  }
+}

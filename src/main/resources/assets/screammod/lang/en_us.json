@@ -1,0 +1,7 @@
+{
+  "item.screammod.compressed_dirt": "Compressed Dirt",
+  "item.screammod.screaming_pickaxe": "Screaming Pickaxe",
+  "tooltip.screammod.screaming_pickaxe.1": "§7Mines a 3x3 area (sneak to disable)",
+  "tooltip.screammod.screaming_pickaxe.2": "§7While held: Haste III",
+  "tooltip.screammod.screaming_pickaxe.3": "§cRight click: deafening scream"
+}

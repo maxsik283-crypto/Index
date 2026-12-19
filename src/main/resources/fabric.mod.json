@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "screammod",
+  "version": "${version}",
+  "name": "Scream Mod",
+  "description": "Необычные крики: неординарные крафты и кирка, которая орёт.",
+  "authors": ["You"],
+  "license": "MIT",
+  "icon": "assets/screammod/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.screammod.ScreamMod"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
